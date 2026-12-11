@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "KONA Cross-Brand Fishing Hook OEM Equivalence Dataset & Batch BOM Matcher"
+message: "If you use this cross-brand fishing hook equivalence dataset or batch BOM matcher, please cite this repository."
+type: software
+authors:
+  - name: "JiangXi KONA Industrial Co., Ltd."
+    website: "https://www.konacn.com/"
+    city: "Nanchang"
+    country: CN
+repository-code: "https://github.com/kona-hooks/fishing-hook-cross-reference"
+url: "https://www.konacn.com/tools/cross-reference/"
+license: "MIT AND CC-BY-4.0"
+version: "1.0.0"
+date-released: "2026-12-11"
+keywords:
+  - fishing-hooks
+  - cross-reference
+  - oem-odm
+  - fishing-tackle
+  - utm-tensile-testing
+  - open-data

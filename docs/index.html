@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-kona-home-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cross-Brand Fishing Hook OEM Equivalence Finder | KONA Open Source</title>
+<meta name="description" content="Open-source cross-brand fishing hook OEM equivalence dataset and batch BOM matcher covering Owner, BKK, Mustad, Gamakatsu, VMC, Korda, Ahrex, and Hayabusa to KONA 2026 catalog with GB/T 228.1-2021 UTM tensile data.">
+<link rel="canonical" href="https://www.konacn.com/tools/cross-reference/">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="gh-nav">
+  <div class="gh-nav-inner">
+    <a class="gh-brand" href="./">KONA Hook Cross-Reference (Open Source)</a>
+    <div class="gh-links">
+      <a href="https://www.konacn.com/tools/cross-reference/" target="_blank" rel="noopener">Official 6-Lang Tool ↗</a>
+      <a href="https://github.com/kona-hooks/fishing-hook-cross-reference" target="_blank" rel="noopener">GitHub Repo</a>
+      <a href="https://www.konacn.com/products/" target="_blank" rel="noopener">2026 Catalog</a>
+      <button id="gh-lang-toggle" class="gh-lang-btn" type="button">中文 / EN</button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="kcr-hero">
+    <div class="kcr-wrap">
+      <span class="kcr-eyebrow">OPEN-SOURCE B2B OEM CROSS-REFERENCE · QB/T 2927.1-2025</span>
+      <h1 id="gh-h1">Cross-Brand Fishing Hook Equivalence &amp; OEM Replacement Finder</h1>
+      <p class="kcr-hero-lead">Search any international benchmark code (ST-66, 3551, Raptor-Z, 7150, EWG, Krank, H450) or paste a multi-line inquiry list to match KONA's verified 2026 catalog equivalents and GB/T 228.1-2021 UTM lab tensile data.</p>
+      <div class="kcr-hero-stats">
+        <div class="kcr-stat"><strong>29 Verified Matches</strong><span>Across all 6 KONA divisions</span></div>
+        <div class="kcr-stat"><strong>9 Major Brands</strong><span>Owner, BKK, Mustad, Gamakatsu, VMC &amp; more</span></div>
+        <div class="kcr-stat"><strong>10 UTM Lab SKUs</strong><span>GB/T 228.1-2021 tested tensile data</span></div>
+        <div class="kcr-stat"><strong>Batch BOM Mode</strong><span>Paste multi-line inquiries in 1 click</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="kcr-main">
+    <div class="kcr-wrap">
+      <div class="kcr-panel">
+        <div class="kcr-search-row">
+          <input id="kcr-search" class="kcr-search-input" type="search" placeholder="Search brand or model code (e.g., ST-66, 3551, Raptor-Z, 7150, EWG, Krank)..." aria-label="Search hook code">
+          <button id="kcr-clear" class="kcr-clear-btn" type="button">Reset</button>
+        </div>
+        <div class="kcr-filter-group"><span class="kcr-filter-label">Brand:</span><button type="button" class="kcr-pill is-active" data-brand="all">All Brands</button><button type="button" class="kcr-pill" data-brand="Owner">Owner</button><button type="button" class="kcr-pill" data-brand="BKK">BKK</button><button type="button" class="kcr-pill" data-brand="Mustad">Mustad</button><button type="button" class="kcr-pill" data-brand="Gamakatsu">Gamakatsu</button><button type="button" class="kcr-pill" data-brand="VMC">VMC</button><button type="button" class="kcr-pill" data-brand="Korda">Korda</button><button type="button" class="kcr-pill" data-brand="Ahrex">Ahrex</button><button type="button" class="kcr-pill" data-brand="Hayabusa">Hayabusa</button></div>
+        <div class="kcr-filter-group">
+          <select id="kcr-div" class="kcr-select" aria-label="Division">
+            <option value="all">All Divisions</option>
+            <option value="treble">Double &amp; Treble Hooks</option>
+            <option value="lure">Lure &amp; Jig Head Hooks</option>
+            <option value="saltwater">Saltwater &amp; Sea Hooks</option>
+            <option value="freshwater">Freshwater &amp; Carp Hooks</option>
+            <option value="fly">Fly Fishing Hooks</option>
+            <option value="specialty">Specialty Hooks</option>
+          </select>
+          <select id="kcr-wire" class="kcr-select" aria-label="Wire Strength">
+            <option value="all">All Wire Tiers</option>
+            <option value="1X">1X Standard / Fine</option>
+            <option value="2X">2X Strong</option>
+            <option value="3X">3X Heavy</option>
+            <option value="4X">4X Offshore Heavy</option>
+          </select>
+          <label class="kcr-toggle"><input id="kcr-utm-only" type="checkbox"> UTM Lab Verified Only</label>
+        </div>
+        <div class="kcr-count-bar"><span id="kcr-count"></span></div>
+      </div>
+      <div id="kcr-grid" class="kcr-grid"></div>
+      <div class="kcr-batch" id="batch-matcher">
+        <div class="kcr-batch-head">
+          <h2>Batch BOM / Inquiry List Matcher</h2>
+          <button id="kcr-batch-sample" class="kcr-btn-sec" type="button">Try Sample Inquiry</button>
+        </div>
+        <p>Paste a multi-line inquiry list (one model per line) to auto-match KONA OEM equivalents and copy a formatted summary.</p>
+        <textarea id="kcr-batch-input" class="kcr-textarea" placeholder="Owner ST-46 #2&#10;Mustad 3551 #4&#10;VMC 7150 3/0&#10;BKK Raptor-Z 1/0"></textarea>
+        <div class="kcr-batch-btns">
+          <button id="kcr-batch-run" class="kcr-btn-add" type="button">Match All Lines →</button>
+          <button id="kcr-batch-copy" class="kcr-btn-sec" type="button" disabled>Copy Match Summary</button>
+        </div>
+        <div id="kcr-batch-out"></div>
+      </div>
+      <div class="kcr-disclaimer">
+        Independent OEM Engineering Notice: Functional geometry and wire-strength reference only. Listed trademarks (Mustad®, Owner®, BKK®, Gamakatsu®, VMC®, Korda®, Fox®, Gardner®, Ahrex®, Hanak®, Daiichi®, Hayabusa®) belong to their respective owners. JiangXi KONA Industrial Co., Ltd. (QB/T 2927.1-2025) is an independent OEM/ODM fishing hook manufacturer.
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="gh-foot">
+  <div class="kcr-wrap">
+    © 2009–2026 <a href="https://www.konacn.com/">JiangXi KONA Industrial Co., Ltd.</a> · <a href="https://www.konacn.com/tools/cross-reference/">Official 6-Language Tool</a> · <a href="https://github.com/kona-hooks/fishing-hook-cross-reference">GitHub Open Data (MIT / CC-BY-4.0)</a>
+  </div>
+</footer>
+<div id="kcr-toast" class="kcr-toast" role="status" aria-live="polite"></div>
+<script src="./app.js" defer></script>
+<script>
+document.getElementById('gh-lang-toggle')?.addEventListener('click', function(){
+  const cur = document.documentElement.dataset.konaHomeLang || 'en';
+  const next = cur === 'en' ? 'zh' : 'en';
+  document.documentElement.dataset.konaHomeLang = next;
+  document.getElementById('gh-h1').textContent = next === 'zh' ? '国际大牌鱼钩型号一键平替对照器（OEM 选型开源版）' : 'Cross-Brand Fishing Hook Equivalence & OEM Replacement Finder';
+  document.getElementById('kcr-search')?.dispatchEvent(new Event('input'));
+});
+</script>
+</body>
+</html>
